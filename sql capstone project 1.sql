@@ -1,3 +1,6 @@
+DROP TABLE IF EXISTS Salesman;
+DROP TABLE IF EXISTS customers;
+DROP TABLE IF EXISTS orders;
 CREATE TABLE IF NOT EXISTS Salesman (
     salesman_id TEXT PRIMARY KEY,
     name TEXT,
@@ -15,13 +18,13 @@ INSERT INTO Salesman (salesman_id, name, city, commission) VALUES
 
 CREATE TABLE IF NOT EXISTS customers (
     customer_id TEXT,
-    customer_name TEXT PRIMARY KEY,
+    customers_name TEXT PRIMARY KEY,
     city TEXT,
     grade TEXT,
-    salesman_id TEXT,
+    salesman_id TEXT
 );
 
-INSERT INTO customers (customer_id, customer_name, city, grade, salesman_id) VALUES
+INSERT INTO customers (customer_id, customers_name, city, grade, salesman_id) VALUES
 ('C001', 'Alice Johnson', 'New York', 'A', 'S001'),
 ('C002', 'Bob Smith', 'Los Angeles', 'B', 'S002'),
 ('C003', 'Charlie Brown', 'Chicago', 'A', 'S003'),
@@ -47,31 +50,31 @@ INSERT INTO orders (order_no, purch_amt, order_date, customer_id, salesman_id) V
 ('O005', '3000.00', '2024-05-12', 'C005', 'S005'),
 ('O006', '3500.00', '2024-06-18', 'C006', 'S006');
 
-SELECT customers.cust_name, salesman.name, salesman.city
+SELECT customers_name, salesman.name, salesman.city
 FROM customers
 JOIN salesman ON customers.city = salesman.city
 
-SELECT customers.cust_name, salesman.name
+SELECT customers_name, salesman.name
 FROM customers
 JOIN salesman ON customers.salesman_id = salesman.salesman_id;
 
-SELECT Order.ord_no, Customers.cust_name, orders.cust_id, orders.salesman_id
+SELECT orders.order_no, customers_name, orders.customer_id, orders.salesman_id
 FROM orders
 JOIN customers ON orders.customer_id = customers.customer_id
 JOIN salesman ON orders.salesman_id = salesman.salesman_id
-WHERE Customers.city <> salesman.city;
+WHERE customers.city <> salesman.city;
 
-SELECT orders.ord_no, customers.cust_name
+SELECT orders.order_no, customers_name
 FROM orders
 JOIN customers ON orders.customer_id = customers.customer_id
 
-SELECT customers.cust_name AS "Customer", salesman.grade AS "Grade"
+SELECT customers_name AS "Customer", salesman.grade AS "Grade"
 FROM orders
 JOIN salesman ON orders.salesman_id = salesman.salesman_id
 JOIN customers ON orders.customer_id = customers.customer_id
 WHERE customers.grade IS NOT NULL;
 
-SELECT customers.cust_name AS "Customer",
+SELECT customers_name AS "Customer",
 customers.city AS "City",
 salesman.name AS "Salesman",
 salesman.commission
@@ -79,7 +82,7 @@ FROM Customers
 JOIN salesman ON customers.salesman_id = salesman.salesman_id
 WHERE salesman.commission BETWEEN 0.12 AND 0.14;
 
-SELECT Orders.ord_no, Customers.cust_name, salesman.commission AS "Commission%",
+SELECT Orders.order_no, customers_name, salesman.commission AS "Commission%",
 orders.purch_amt * salesman.commission AS "Commission"
 FROM Orders
 JOIN salesman ON Orders.salesman_id = salesman.salesman_id
